@@ -16,8 +16,12 @@ export class ApiRequestError extends Error {
   }
 }
 
-const BASE_URL = "/api";
-
+// In dev, "/api" is caught by Vite's proxy (see vite.config.ts) and
+// forwarded to localhost:4000. In production, frontend and backend are
+// deployed separately with different origins, so VITE_API_URL must point
+// directly at the deployed backend (set as a build-time env var on
+// whichever host serves the frontend, e.g. Vercel).
+const BASE_URL = import.meta.env.VITE_API_URL ?? "/api";
 export async function apiFetch<T>(
   path: string,
   options: RequestInit = {}
